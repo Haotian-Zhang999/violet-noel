@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100e1c">
-  <title>初雪极光 · 送你一棵紫色圣诞树</title>
-  <meta name="description" content="送你一棵紫色圣诞树。轻点播放，让星光和音乐在极光下慢慢亮起。">
+  <title>星河圣诞树 · 送你一棵紫色圣诞树</title>
+  <meta name="description" content="送你一棵紫色圣诞树。轻点播放，看紫金色的星尘在银河下汇成圣诞树。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="初雪极光 · 送你一棵紫色圣诞树">
-  <meta property="og:description" content="轻点播放，让星光和音乐在极光下慢慢亮起。圣诞快乐。">
-  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=2">
+  <meta property="og:title" content="星河圣诞树 · 送你一棵紫色圣诞树">
+  <meta property="og:description" content="轻点播放，看紫金色的星尘在银河下汇成圣诞树。圣诞快乐。">
+  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="600">
-  <meta property="og:image:alt" content="极光下，一棵紫色星光圣诞树矗立在雪地上">
-  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=2">
+  <meta property="og:image:alt" content="暗夜银河下，一棵紫色粒子圣诞树亮起金色树顶星">
+  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=3">
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#100e1c;color:#f8f1ff}
@@ -24,11 +24,13 @@
     h1{margin:0 0 10px;text-align:center;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:17px;font-weight:500;letter-spacing:.18em;color:#e7dae8}
     .card{position:relative;isolation:isolate;aspect-ratio:9/16;border-radius:13px;overflow:hidden;background:#0b0c1c;box-shadow:0 20px 65px #05040a99,0 0 0 1px #e5c4ff2a}
     .card::after{content:"";position:absolute;inset:83% 0 0;z-index:0;pointer-events:none;background:linear-gradient(transparent,#110e1975)}
+    .card.started::after{display:none}
     video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
     .controls{position:absolute;z-index:1;bottom:3.1%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px}
     button{cursor:pointer;font:inherit;touch-action:manipulation}
     .action{border:1px solid #fff2d2aa;border-radius:100px;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:0 22px;background:linear-gradient(105deg,#f2dfc6,#eccddc);color:#362737;font-size:15px;font-weight:650;box-shadow:0 3px 18px #120b1e92}
     .started .action,.replay{min-height:44px;padding:0 15px;color:#fff3fc;background:#201629df;border-color:#c9acc266;font-size:14px;font-weight:500}
+    .started .controls{bottom:auto;left:auto;right:9px;top:9px}
     .replay{border-style:solid;border-width:1px;border-radius:100px}
     [hidden]{display:none!important}
     .action svg{width:16px;height:16px;fill:currentColor;flex:none}
@@ -49,10 +51,10 @@
 </head>
 <body>
   <main>
-    <h1>初雪极光</h1>
+    <h1>星河圣诞树</h1>
     <section class="card" aria-label="紫色圣诞树音乐贺卡">
-      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" poster="./poster.jpg?v=2" aria-label="紫色星光渐渐汇成圣诞树，伴有极光和音乐">
-        <source src="./aurora.mp4?v=2" type="video/mp4">
+      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" poster="./poster.jpg?v=3" aria-label="银河掠入夜空，紫金色粒子汇成缓慢旋转的圣诞树，画面下方显示同步英文歌词">
+        <source src="./aurora.mp4?v=3" type="video/mp4">
       </video>
       <div class="controls">
         <button type="button" class="action" id="start" aria-controls="film">
@@ -65,12 +67,12 @@
     </section>
     <footer class="footer">
       <a id="quality" href="?quality=4k">观看 4K 版</a>
-      <a id="direct" href="./aurora.mp4?v=2">直接观看视频</a>
+      <a id="direct" href="./aurora.mp4?v=3">直接观看视频</a>
       <details>
         <summary>配乐</summary>
         <div class="credit">
-          <p>《星落之前》是为这棵圣诞树创作的短曲。</p>
-          <p>弦乐、竖琴和钟琴使用 <a href="https://versilian-studios.com/vsco-community/">Versilian Studios 的 VSCO 2 Community Edition</a> 采样（CC0）。</p>
+          <p>《Mistletoe》 · Justin Bieber</p>
+          <p>本片选用第一段副歌之前的乐段。<a href="https://www.youtube.com/watch?v=LUjn3RpkcKY">观看官方音乐视频</a></p>
         </div>
       </details>
     </footer>
@@ -81,8 +83,8 @@
     const start=document.getElementById('start'),replay=document.getElementById('replay');
     const label=document.getElementById('action-label'),status=document.getElementById('status');
     if(new URLSearchParams(location.search).get('quality')==='4k'){
-      const master='https://github.com/Haotian-Zhang999/violet-noel/releases/download/fate-4k/first-snow-4k.mp4';
-      film.src='./film-4k.mp4?v=2';
+      const master='https://github.com/Haotian-Zhang999/violet-noel/releases/download/galaxy-4k/galaxy-noel-4k.mp4';
+      film.src='./film-4k.mp4?v=3';
       const quality=document.getElementById('quality'),direct=document.getElementById('direct');
       quality.href='?quality=1080';quality.textContent='观看微信版';
       direct.href=master;direct.textContent='下载 4K 原片';
