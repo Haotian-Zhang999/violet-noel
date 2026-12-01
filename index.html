@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e1c">
+  <title>初雪极光 · 送你一棵紫色圣诞树</title>
+  <meta name="description" content="送你一棵紫色圣诞树。轻点播放，让星光和音乐在极光下慢慢亮起。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="初雪极光 · 送你一棵紫色圣诞树">
+  <meta property="og:description" content="轻点播放，让星光和音乐在极光下慢慢亮起。圣诞快乐。">
+  <meta property="og:image" content="./cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="极光下，一棵紫色星光圣诞树矗立在雪地上">
+  <link rel="icon" type="image/jpeg" href="./cover.jpg">
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#100e1c;color:#f8f1ff}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 47%,#272031 0%,#161320 54%,#100e1a 88%)}
+    main{width:min(calc(100vw - 24px),calc((100vh - 104px) * .5625),530px);width:min(calc(100vw - 24px),calc((100svh - 104px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .5625),530px);margin:calc(8px + env(safe-area-inset-top)) 0 calc(8px + env(safe-area-inset-bottom));}
+    h1{margin:0 0 10px;text-align:center;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:17px;font-weight:500;letter-spacing:.18em;color:#e7dae8}
+    .card{position:relative;isolation:isolate;aspect-ratio:9/16;border-radius:13px;overflow:hidden;background:#0b0c1c;box-shadow:0 20px 65px #05040a99,0 0 0 1px #e5c4ff2a}
+    .card::after{content:"";position:absolute;inset:83% 0 0;z-index:0;pointer-events:none;background:linear-gradient(transparent,#110e1975)}
+    video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+    .controls{position:absolute;z-index:1;bottom:3.1%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px}
+    button{cursor:pointer;font:inherit;touch-action:manipulation}
+    .action{border:1px solid #fff2d2aa;border-radius:100px;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:0 22px;background:linear-gradient(105deg,#f2dfc6,#eccddc);color:#362737;font-size:15px;font-weight:650;box-shadow:0 3px 18px #120b1e92}
+    .started .action,.replay{min-height:44px;padding:0 15px;color:#fff3fc;background:#201629df;border-color:#c9acc266;font-size:14px;font-weight:500}
+    .replay{border-style:solid;border-width:1px;border-radius:100px}
+    [hidden]{display:none!important}
+    .action svg{width:16px;height:16px;fill:currentColor;flex:none}
+    .pause-icon{display:none}
+    .playing .pause-icon{display:block}.playing .play-icon{display:none}
+    .footer{position:relative;display:flex;justify-content:center;align-items:center;gap:17px;margin-top:5px;color:#cbbecc;font-size:13px}
+    .footer a,.footer summary{color:inherit;text-decoration:none}
+    .footer>a,.footer summary{min-height:40px;display:inline-flex;align-items:center;cursor:pointer}
+    .footer summary{list-style:none}
+    .footer summary::-webkit-details-marker{display:none}
+    .footer>a:hover,.footer summary:hover,.credit a:hover{text-decoration:underline}
+    .credit{position:absolute;bottom:100%;left:0;right:0;z-index:3;padding:15px 18px;background:#211a2bf5;color:#eadfea;border:1px solid #77667d;border-radius:12px;font-size:14px;line-height:1.65;box-shadow:0 7px 24px #08050f88}
+    .credit p{margin:0}.credit p+p{margin-top:4px}.credit a{color:#f7d8e9;text-decoration:underline}
+    :focus-visible{outline:2px solid #f6dcb2;outline-offset:3px}
+    .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media(max-height:540px) and (orientation:landscape){main{width:min(240px,calc((100svh - 36px)*.5625));margin:2px}h1{position:absolute;left:5vw;top:24px}.footer{position:absolute;right:3vw;bottom:15px}.credit{left:auto;min-width:240px}.action,.replay,.started .action{min-height:35px}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>初雪极光</h1>
+    <section class="card" aria-label="紫色圣诞树音乐贺卡">
+      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" poster="./poster.jpg" aria-label="紫色星光渐渐汇成圣诞树，伴有极光和音乐">
+        <source src="./aurora.mp4" type="video/mp4">
+      </video>
+      <div class="controls">
+        <button type="button" class="action" id="start" aria-controls="film">
+          <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.7a.85.85 0 0 1 1.3-.73l8.1 5.3a.88.88 0 0 1 0 1.46l-8.1 5.3A.85.85 0 0 1 4 13.3z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 2.5h3.2v11h-3.2zm6.3 0h3.2v11h-3.2z"/></svg>
+          <span id="action-label">点亮圣诞树</span>
+        </button>
+        <button type="button" id="replay" class="replay" aria-controls="film" hidden>重播</button>
+      </div>
+    </section>
+    <footer class="footer">
+      <a href="./aurora.mp4">直接观看视频</a>
+      <details>
+        <summary>音乐署名</summary>
+        <div class="credit">
+          <p>配乐《<a href="https://www.scottbuckley.com.au/library/first-snow/">First Snow</a>》由 Scott Buckley 创作，采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。</p>
+          <p>本片节选原曲，调整音量并加入淡入淡出，与画面同步。</p>
+        </div>
+      </details>
+    </footer>
+    <p id="status" role="status" class="sr"></p>
+  </main>
+  <script>
+    const film=document.getElementById('film'),card=document.querySelector('.card');
+    const start=document.getElementById('start'),replay=document.getElementById('replay');
+    const label=document.getElementById('action-label'),status=document.getElementById('status');
+    let started=false;
+    function update(){
+      const active=!film.paused&&!film.ended;
+      card.classList.toggle('started',started);card.classList.toggle('playing',active);
+      label.textContent=active?'暂停':film.ended?'再看一遍':started?'继续播放':'点亮圣诞树';
+      replay.hidden=!started||film.ended;
+    }
+    function playFilm(restart){
+      if(restart||film.ended)film.currentTime=0;
+      const attempt=film.play();
+      if(attempt)attempt.catch(()=>{status.textContent='播放未开始，可使用下方的直接观看视频链接。';update();});
+    }
+    start.addEventListener('click',()=>{if(film.paused||film.ended)playFilm(false);else film.pause();});
+    replay.addEventListener('click',()=>playFilm(true));
+    film.addEventListener('play',()=>{started=true;status.textContent='';update();});
+    film.addEventListener('pause',update);film.addEventListener('ended',update);
+    film.addEventListener('error',()=>{status.textContent='视频载入失败，可使用下方的直接观看视频链接。';update();});
+  </script>
+</body>
+</html>
