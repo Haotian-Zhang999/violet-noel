@@ -68,6 +68,7 @@
           <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 2.5h3.2v11h-3.2zm6.3 0h3.2v11h-3.2z"/></svg>
           <span id="action-label">点击接收圣诞礼物</span>
         </button>
+        <button type="button" id="sound" class="replay" aria-controls="film" hidden>开启声音</button>
         <button type="button" id="replay" class="replay" aria-controls="film" hidden>重播</button>
       </div>
     </section>
@@ -86,33 +87,73 @@
   </main>
   <script>
     const film=document.getElementById('film'),card=document.querySelector('.card');
-    const start=document.getElementById('start'),replay=document.getElementById('replay');
+    const start=document.getElementById('start'),replay=document.getElementById('replay'),sound=document.getElementById('sound');
     const label=document.getElementById('action-label'),status=document.getElementById('status');
     const mobile=new URLSearchParams(location.search).get('quality')==='1080';
     const giftSource='https://github.com/Haotian-Zhang999/violet-noel/releases/download/christmas-gift-4k/gift-4k.mp4';
-    for(const url of mobile?['./aurora.mp4?v=5']:[giftSource,'./film-4k.mp4?v=5']){
+    const local4k='./film-4k.mp4?v=5';
+    const wechat=/MicroMessenger/i.test(navigator.userAgent)||!!window.WeixinJSBridge;
+    for(const url of mobile?['./aurora.mp4?v=5']:[giftSource,local4k]){
       const source=document.createElement('source');source.type='video/mp4';source.src=url;film.append(source);
     }
     if(mobile){
       const q=document.getElementById('quality');q.href='?quality=4k';q.textContent='切换至 4K';
     }
-    let started=false;
+    let started=false,touched=false,requested=false,attempt=0,firstFrameTimer=0;
     function update(){
-      const active=!film.paused&&!film.ended;
+      const active=started&&!film.paused&&!film.ended;
       card.classList.toggle('started',started);card.classList.toggle('playing',active);
-      label.textContent=active?'暂停':film.ended?'再看一遍':started?'继续播放':'点击接收圣诞礼物';
+      label.textContent=active?'暂停':film.ended?'再看一遍':started?'继续播放':requested&&touched?'正在打开礼物…':'点击接收圣诞礼物';
       replay.hidden=!started||film.ended;
+      sound.hidden=!started||!film.muted||film.ended;
     }
-    function playFilm(restart){
-      if(restart||film.ended)film.currentTime=0;
-      const attempt=film.play();
-      if(attempt)attempt.catch(()=>{status.textContent='轻点播放按钮可再次播放。';update();});
+    function clearFirstFrameTimer(){clearTimeout(firstFrameTimer);firstFrameTimer=0;}
+    function playFilm(muted,allowMuted){
+      const id=++attempt;
+      requested=true;film.muted=muted;
+      const promise=film.play();
+      if(promise)promise.catch(error=>{
+        if(id!==attempt)return;
+        if(allowMuted&&error.name==='NotAllowedError'){playFilm(true,false);return;}
+        requested=false;clearFirstFrameTimer();update();
+      });
+      // Some embedded browsers wait indefinitely on the Release redirect without a source error.
+      if(wechat&&!mobile&&!started&&!firstFrameTimer&&!film.hasAttribute('src')){
+        firstFrameTimer=setTimeout(()=>{
+          firstFrameTimer=0;
+          if(!requested||started||film.ended||film.currentSrc===new URL(local4k,location.href).href)return;
+          film.src=local4k;
+          playFilm(film.muted,!touched&&!film.muted);
+        },5000);
+      }
+      update();
     }
-    start.addEventListener('click',()=>{if(film.paused||film.ended)playFilm(false);else film.pause();});
-    replay.addEventListener('click',()=>playFilm(true));
-    film.addEventListener('play',()=>{started=true;status.textContent='';update();});
-    film.addEventListener('pause',update);film.addEventListener('ended',update);
+    function automaticStart(){
+      if(document.hidden||touched||film.ended||(started&&!film.muted))return;
+      playFilm(false,true);
+    }
+    function confirmPlayback(){
+      if(!started&&!film.paused&&film.currentTime>0){
+        started=true;clearFirstFrameTimer();status.textContent='';update();
+      }
+    }
+    start.addEventListener('click',()=>{
+      touched=true;
+      if(started&&!film.paused&&!film.ended){++attempt;requested=false;film.pause();return;}
+      if(film.ended)film.currentTime=0;
+      playFilm(false,false);
+    });
+    sound.addEventListener('click',()=>{touched=true;playFilm(false,false);});
+    replay.addEventListener('click',()=>{touched=true;film.currentTime=0;playFilm(false,false);});
+    film.addEventListener('playing',()=>{confirmPlayback();update();});
+    film.addEventListener('timeupdate',confirmPlayback);
+    film.addEventListener('pause',update);film.addEventListener('ended',update);film.addEventListener('volumechange',update);
     film.addEventListener('error',()=>{status.textContent='视频载入失败，可使用下方链接切换清晰度或打开原片。';update();});
+    if(wechat){
+      document.addEventListener('WeixinJSBridgeReady',automaticStart,{once:true});
+      document.addEventListener('visibilitychange',()=>{if(!started)automaticStart();});
+      automaticStart();
+    }
   </script>
 </body>
 </html>
