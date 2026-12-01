@@ -10,12 +10,12 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="星河圣诞树 · 送你一棵紫色圣诞树">
   <meta property="og:description" content="轻点播放，看紫金色的星尘在银河下汇成圣诞树。圣诞快乐。">
-  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=3">
+  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=4">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="600">
   <meta property="og:image:alt" content="暗夜银河下，一棵紫色粒子圣诞树亮起金色树顶星">
-  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=3">
+  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=4">
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#100e1c;color:#f8f1ff}
@@ -53,8 +53,8 @@
   <main>
     <h1>星河圣诞树</h1>
     <section class="card" aria-label="紫色圣诞树音乐贺卡">
-      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" poster="./poster.jpg?v=3" aria-label="银河掠入夜空，紫金色粒子汇成缓慢旋转的圣诞树，画面下方显示同步英文歌词">
-        <source src="./aurora.mp4?v=3" type="video/mp4">
+      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" poster="./poster.jpg?v=4" aria-label="银河自下而上亮起，细雪如星点飘落。紫金色的星光凝成圣诞树，金色祝词和英文歌词依次亮起。">
+        <source src="./aurora.mp4?v=4" type="video/mp4">
       </video>
       <div class="controls">
         <button type="button" class="action" id="start" aria-controls="film">
@@ -67,12 +67,12 @@
     </section>
     <footer class="footer">
       <a id="quality" href="?quality=4k">观看 4K 版</a>
-      <a id="direct" href="./aurora.mp4?v=3">直接观看视频</a>
+      <a id="direct" href="./aurora.mp4?v=4">直接观看视频</a>
       <details>
         <summary>配乐</summary>
         <div class="credit">
           <p>《Mistletoe》 · Justin Bieber</p>
-          <p>本片选用第一段副歌之前的乐段。<a href="https://www.youtube.com/watch?v=LUjn3RpkcKY">观看官方音乐视频</a></p>
+          <p>选段从前奏唱到副歌中第三次主唱的尾音。<a href="https://www.youtube.com/watch?v=LUjn3RpkcKY">观看官方音乐视频</a></p>
         </div>
       </details>
     </footer>
@@ -83,8 +83,8 @@
     const start=document.getElementById('start'),replay=document.getElementById('replay');
     const label=document.getElementById('action-label'),status=document.getElementById('status');
     if(new URLSearchParams(location.search).get('quality')==='4k'){
-      const master='https://github.com/Haotian-Zhang999/violet-noel/releases/download/galaxy-4k/galaxy-noel-4k.mp4';
-      film.src='./film-4k.mp4?v=3';
+      const master='https://github.com/Haotian-Zhang999/violet-noel/releases/download/starlight-4k/starlight-noel-4k.mp4';
+      film.src='./film-4k.mp4?v=4';
       const quality=document.getElementById('quality'),direct=document.getElementById('direct');
       quality.href='?quality=1080';quality.textContent='观看微信版';
       direct.href=master;direct.textContent='下载 4K 原片';
