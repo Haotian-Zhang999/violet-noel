@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100e1c">
-  <title>星河圣诞树 · 送你一棵紫色圣诞树</title>
-  <meta name="description" content="送你一棵紫色圣诞树。轻点播放，看紫金色的星尘在银河下汇成圣诞树。">
+  <title>一份圣诞礼物</title>
+  <meta name="description" content="有一份圣诞礼物，等你亲手打开。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="星河圣诞树 · 送你一棵紫色圣诞树">
-  <meta property="og:description" content="轻点播放，看紫金色的星尘在银河下汇成圣诞树。圣诞快乐。">
-  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=4">
+  <meta property="og:title" content="一份圣诞礼物">
+  <meta property="og:description" content="有一份圣诞礼物，等你亲手打开。">
+  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=5">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="600">
-  <meta property="og:image:alt" content="暗夜银河下，一棵紫色粒子圣诞树亮起金色树顶星">
-  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=4">
+  <meta property="og:image:alt" content="深紫夜空中，一簇金色星光划过银河">
+  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=5">
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#100e1c;color:#f8f1ff}
@@ -23,7 +23,7 @@
     main{width:min(calc(100vw - 24px),calc((100vh - 104px) * .5625),530px);width:min(calc(100vw - 24px),calc((100svh - 104px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .5625),530px);margin:calc(8px + env(safe-area-inset-top)) 0 calc(8px + env(safe-area-inset-bottom));}
     h1{margin:0 0 10px;text-align:center;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:17px;font-weight:500;letter-spacing:.18em;color:#e7dae8}
     .card{position:relative;isolation:isolate;aspect-ratio:9/16;border-radius:13px;overflow:hidden;background:#0b0c1c;box-shadow:0 20px 65px #05040a99,0 0 0 1px #e5c4ff2a}
-    .card::after{content:"";position:absolute;inset:83% 0 0;z-index:0;pointer-events:none;background:linear-gradient(transparent,#110e1975)}
+    .card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,#1e122956,transparent 56%)}
     .card.started::after{display:none}
     video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
     .controls{position:absolute;z-index:1;bottom:3.1%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -35,6 +35,12 @@
     [hidden]{display:none!important}
     .action svg{width:16px;height:16px;fill:currentColor;flex:none}
     .pause-icon{display:none}
+    .card:not(.started) .controls{bottom:52%;transform:translateY(50%)}
+    .card:not(.started) .action{position:relative;flex-direction:column;gap:27px;padding:30px 22px 18px;min-width:190px;min-height:145px;border:0;border-radius:8px;background:radial-gradient(ellipse,#1c112cd6,transparent 72%);box-shadow:none;color:#fff0ce;font:500 clamp(17px,4.8vw,22px)/1.25 "Songti SC","STSong",serif;letter-spacing:.12em;text-shadow:0 0 16px #e4ac7899}
+    .card:not(.started) .play-icon,.started .envelope{display:none}
+    .envelope{display:block;position:relative;width:76px;height:47px;border:1px solid #d6ae85;border-radius:2px;background:linear-gradient(160deg,#4c3251,#291e36 61%,#583d42);box-shadow:0 4px 24px #cc8bd52b,inset 0 0 8px #d6b79026;overflow:hidden;transform:rotate(-4deg)}
+    .envelope::before{content:"";position:absolute;width:71px;height:71px;top:-52px;left:1px;border:1px solid #efce98;background:linear-gradient(145deg,#8a6177,#39293f);transform:rotate(45deg)}
+    .envelope i{position:absolute;left:32px;top:23px;width:11px;height:11px;border:1px solid #fbe0a7;transform:rotate(45deg);background:#bc8663;box-shadow:0 0 10px #e8b07785}
     .playing .pause-icon{display:block}.playing .play-icon{display:none}
     .footer{position:relative;display:flex;justify-content:center;align-items:center;gap:17px;margin-top:5px;color:#cbbecc;font-size:13px}
     .footer a,.footer summary{color:inherit;text-decoration:none}
@@ -51,28 +57,28 @@
 </head>
 <body>
   <main>
-    <h1>星河圣诞树</h1>
-    <section class="card" aria-label="紫色圣诞树音乐贺卡">
-      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" poster="./poster.jpg?v=4" aria-label="银河自下而上亮起，细雪如星点飘落。紫金色的星光凝成圣诞树，金色祝词和英文歌词依次亮起。">
-        <source src="./aurora.mp4?v=4" type="video/mp4">
+    <h1>一份圣诞礼物</h1>
+    <section class="card" aria-label="圣诞音乐贺卡">
+      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="none" poster="./poster.jpg?v=5" aria-label="点击接收后，音乐和星光动画同时开始。">
       </video>
       <div class="controls">
         <button type="button" class="action" id="start" aria-controls="film">
+          <span class="envelope" aria-hidden="true"><i></i></span>
           <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.7a.85.85 0 0 1 1.3-.73l8.1 5.3a.88.88 0 0 1 0 1.46l-8.1 5.3A.85.85 0 0 1 4 13.3z"/></svg>
           <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 2.5h3.2v11h-3.2zm6.3 0h3.2v11h-3.2z"/></svg>
-          <span id="action-label">点亮圣诞树</span>
+          <span id="action-label">点击接收圣诞礼物</span>
         </button>
         <button type="button" id="replay" class="replay" aria-controls="film" hidden>重播</button>
       </div>
     </section>
     <footer class="footer">
-      <a id="quality" href="?quality=4k">观看 4K 版</a>
-      <a id="direct" href="./aurora.mp4?v=4">直接观看视频</a>
+      <a id="quality" href="?quality=1080">切换至 1080p</a>
+      <a id="direct" href="https://github.com/Haotian-Zhang999/violet-noel/releases/download/christmas-gift-4k/christmas-gift-master.mp4">下载 4K 原片</a>
       <details>
         <summary>配乐</summary>
         <div class="credit">
           <p>《Mistletoe》 · Justin Bieber</p>
-          <p>选段从前奏唱到副歌中第三次主唱的尾音。<a href="https://www.youtube.com/watch?v=LUjn3RpkcKY">观看官方音乐视频</a></p>
+          <p>选段保留至副歌最后一句的回声收束。<a href="https://www.youtube.com/watch?v=LUjn3RpkcKY">观看官方音乐视频</a></p>
         </div>
       </details>
     </footer>
@@ -82,24 +88,25 @@
     const film=document.getElementById('film'),card=document.querySelector('.card');
     const start=document.getElementById('start'),replay=document.getElementById('replay');
     const label=document.getElementById('action-label'),status=document.getElementById('status');
-    if(new URLSearchParams(location.search).get('quality')==='4k'){
-      const master='https://github.com/Haotian-Zhang999/violet-noel/releases/download/starlight-4k/starlight-noel-4k.mp4';
-      film.src='./film-4k.mp4?v=4';
-      const quality=document.getElementById('quality'),direct=document.getElementById('direct');
-      quality.href='?quality=1080';quality.textContent='观看微信版';
-      direct.href=master;direct.textContent='下载 4K 原片';
+    const mobile=new URLSearchParams(location.search).get('quality')==='1080';
+    const giftSource='https://github.com/Haotian-Zhang999/violet-noel/releases/download/christmas-gift-4k/gift-4k.mp4';
+    for(const url of mobile?['./aurora.mp4?v=5']:[giftSource,'./film-4k.mp4?v=5']){
+      const source=document.createElement('source');source.type='video/mp4';source.src=url;film.append(source);
+    }
+    if(mobile){
+      const q=document.getElementById('quality');q.href='?quality=4k';q.textContent='切换至 4K';
     }
     let started=false;
     function update(){
       const active=!film.paused&&!film.ended;
       card.classList.toggle('started',started);card.classList.toggle('playing',active);
-      label.textContent=active?'暂停':film.ended?'再看一遍':started?'继续播放':'点亮圣诞树';
+      label.textContent=active?'暂停':film.ended?'再看一遍':started?'继续播放':'点击接收圣诞礼物';
       replay.hidden=!started||film.ended;
     }
     function playFilm(restart){
       if(restart||film.ended)film.currentTime=0;
       const attempt=film.play();
-      if(attempt)attempt.catch(()=>{status.textContent='播放未开始，可使用下方的直接观看视频链接。';update();});
+      if(attempt)attempt.catch(()=>{status.textContent='轻点播放按钮可再次播放。';update();});
     }
     start.addEventListener('click',()=>{if(film.paused||film.ended)playFilm(false);else film.pause();});
     replay.addEventListener('click',()=>playFilm(true));
