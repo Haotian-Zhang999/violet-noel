@@ -10,12 +10,12 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="一份圣诞礼物">
   <meta property="og:description" content="有一份圣诞礼物，等你亲手打开。">
-  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=5">
+  <meta property="og:image" content="https://haotian-zhang999.github.io/violet-noel/cover.jpg?v=8">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="600">
   <meta property="og:image:alt" content="深紫夜空中，一簇金色星光划过银河">
-  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=5">
+  <link rel="icon" type="image/jpeg" href="./cover.jpg?v=8">
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#100e1c;color:#f8f1ff}
@@ -59,7 +59,7 @@
   <main>
     <h1>一份圣诞礼物</h1>
     <section class="card" aria-label="圣诞音乐贺卡">
-      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="none" poster="./poster.jpg?v=5" aria-label="点击接收后，音乐和星光动画同时开始。">
+      <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="none" poster="./poster.jpg?v=8" aria-label="点击接收后，音乐和星光动画同时开始。">
       </video>
       <div class="controls">
         <button type="button" class="action" id="start" aria-controls="film">
@@ -74,7 +74,7 @@
     </section>
     <footer class="footer">
       <a id="quality" href="?quality=1080">切换至 1080p</a>
-      <a id="direct" href="https://github.com/Haotian-Zhang999/violet-noel/releases/download/star-orbit-4k/master.mp4">下载 4K 原片</a>
+      <a id="direct" href="https://github.com/Haotian-Zhang999/violet-noel/releases/download/golden-star-4k/master.mp4">下载 4K 原片</a>
       <details>
         <summary>配乐</summary>
         <div class="credit">
@@ -90,10 +90,10 @@
     const start=document.getElementById('start'),replay=document.getElementById('replay'),sound=document.getElementById('sound');
     const label=document.getElementById('action-label'),status=document.getElementById('status');
     const mobile=new URLSearchParams(location.search).get('quality')==='1080';
-    const giftSource='https://github.com/Haotian-Zhang999/violet-noel/releases/download/star-orbit-4k/gift-4k.mp4';
-    const local4k='./film-4k.mp4?v=7';
+    const giftSource='https://github.com/Haotian-Zhang999/violet-noel/releases/download/golden-star-4k/gift-4k.mp4';
+    const local4k='./film-4k.mp4?v=8';
     const wechat=/MicroMessenger/i.test(navigator.userAgent)||!!window.WeixinJSBridge;
-    for(const url of mobile?['./aurora.mp4?v=7']:[giftSource,local4k]){
+    for(const url of mobile?['./aurora.mp4?v=8']:[giftSource,local4k]){
       const source=document.createElement('source');source.type='video/mp4';source.src=url;film.append(source);
     }
     if(mobile){
