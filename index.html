@@ -74,7 +74,7 @@
     </section>
     <footer class="footer">
       <a id="quality" href="?quality=1080">切换至 1080p</a>
-      <a id="direct" href="https://github.com/Haotian-Zhang999/violet-noel/releases/download/christmas-gift-4k/christmas-gift-master.mp4">下载 4K 原片</a>
+      <a id="direct" href="https://github.com/Haotian-Zhang999/violet-noel/releases/download/star-orbit-4k/master.mp4">下载 4K 原片</a>
       <details>
         <summary>配乐</summary>
         <div class="credit">
@@ -90,10 +90,10 @@
     const start=document.getElementById('start'),replay=document.getElementById('replay'),sound=document.getElementById('sound');
     const label=document.getElementById('action-label'),status=document.getElementById('status');
     const mobile=new URLSearchParams(location.search).get('quality')==='1080';
-    const giftSource='https://github.com/Haotian-Zhang999/violet-noel/releases/download/christmas-gift-4k/gift-4k.mp4';
-    const local4k='./film-4k.mp4?v=5';
+    const giftSource='https://github.com/Haotian-Zhang999/violet-noel/releases/download/star-orbit-4k/gift-4k.mp4';
+    const local4k='./film-4k.mp4?v=7';
     const wechat=/MicroMessenger/i.test(navigator.userAgent)||!!window.WeixinJSBridge;
-    for(const url of mobile?['./aurora.mp4?v=5']:[giftSource,local4k]){
+    for(const url of mobile?['./aurora.mp4?v=7']:[giftSource,local4k]){
       const source=document.createElement('source');source.type='video/mp4';source.src=url;film.append(source);
     }
     if(mobile){
