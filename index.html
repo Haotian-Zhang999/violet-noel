@@ -19,18 +19,23 @@
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#100e1c;color:#f8f1ff}
-    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 47%,#272031 0%,#161320 54%,#100e1a 88%)}
-    main{width:min(calc(100vw - 24px),calc((100vh - 104px) * .5625),530px);width:min(calc(100vw - 24px),calc((100svh - 104px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .5625),530px);margin:calc(8px + env(safe-area-inset-top)) 0 calc(8px + env(safe-area-inset-bottom));}
-    h1{margin:0 0 10px;text-align:center;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:17px;font-weight:500;letter-spacing:.18em;color:#e7dae8}
-    .card{position:relative;isolation:isolate;aspect-ratio:9/16;border-radius:13px;overflow:hidden;background:#0b0c1c;box-shadow:0 20px 65px #05040a99,0 0 0 1px #e5c4ff2a}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090914}
+    main,.card{width:100%;height:100vh;height:100dvh}
+    .card{--film-w:min(100vw,56.25vh);--film-h:min(100vh,177.777778vw);position:relative;isolation:isolate;overflow:hidden;background:#090914}
+    @supports(height:100dvh){.card{--film-w:min(100vw,56.25dvh);--film-h:min(100dvh,177.777778vw)}}
+    .card::before{content:"";position:absolute;inset:0;background:url("./night-sky.webp") center / calc(2 * var(--film-w)) calc(2 * var(--film-h)) repeat;opacity:var(--sky-light,.48);pointer-events:none}
+    @media(min-aspect-ratio:9/16){.card::before{--shade:linear-gradient(90deg,#0002 calc(50% - 1.18 * var(--film-w)),#000 calc(50% - .52 * var(--film-w)),#000 calc(50% + .52 * var(--film-w)),#0002 calc(50% + 1.18 * var(--film-w)));-webkit-mask-image:var(--shade);mask-image:var(--shade)}}
+    #spill{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
     .card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,#1e122956,transparent 56%)}
     .card.started::after{display:none}
-    video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+    video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--film-w);height:var(--film-h);object-fit:contain;display:block}
+    @media(max-aspect-ratio:9/16){video{--blend:linear-gradient(180deg,transparent,#000 1.8%,#000 99%,transparent);-webkit-mask-image:var(--blend);mask-image:var(--blend)}}
+    @media(min-aspect-ratio:9/16){video{--blend:linear-gradient(90deg,transparent,#000 .8%,#000 99.2%,transparent);-webkit-mask-image:var(--blend);mask-image:var(--blend)}}
     .controls{position:absolute;z-index:1;bottom:3.1%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px}
     button{cursor:pointer;font:inherit;touch-action:manipulation}
     .action{border:1px solid #fff2d2aa;border-radius:100px;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:0 22px;background:linear-gradient(105deg,#f2dfc6,#eccddc);color:#362737;font-size:15px;font-weight:650;box-shadow:0 3px 18px #120b1e92}
     .started .action,.replay{min-height:44px;padding:0 15px;color:#fff3fc;background:#201629df;border-color:#c9acc266;font-size:14px;font-weight:500}
-    .started .controls{bottom:auto;left:auto;right:9px;top:9px}
+    .started .controls{bottom:auto;left:auto;right:max(9px,env(safe-area-inset-right));top:max(9px,env(safe-area-inset-top))}
     .replay{border-style:solid;border-width:1px;border-radius:100px}
     [hidden]{display:none!important}
     .action svg{width:16px;height:16px;fill:currentColor;flex:none}
@@ -42,23 +47,15 @@
     .envelope::before{content:"";position:absolute;width:71px;height:71px;top:-52px;left:1px;border:1px solid #efce98;background:linear-gradient(145deg,#8a6177,#39293f);transform:rotate(45deg)}
     .envelope i{position:absolute;left:32px;top:23px;width:11px;height:11px;border:1px solid #fbe0a7;transform:rotate(45deg);background:#bc8663;box-shadow:0 0 10px #e8b07785}
     .playing .pause-icon{display:block}.playing .play-icon{display:none}
-    .footer{position:relative;display:flex;justify-content:center;align-items:center;gap:17px;margin-top:5px;color:#cbbecc;font-size:13px}
-    .footer a,.footer summary{color:inherit;text-decoration:none}
-    .footer>a,.footer summary{min-height:40px;display:inline-flex;align-items:center;cursor:pointer}
-    .footer summary{list-style:none}
-    .footer summary::-webkit-details-marker{display:none}
-    .footer>a:hover,.footer summary:hover,.credit a:hover{text-decoration:underline}
-    .credit{position:absolute;bottom:100%;left:0;right:0;z-index:3;padding:15px 18px;background:#211a2bf5;color:#eadfea;border:1px solid #77667d;border-radius:12px;font-size:14px;line-height:1.65;box-shadow:0 7px 24px #08050f88}
-    .credit p{margin:0}.credit p+p{margin-top:4px}.credit a{color:#f7d8e9;text-decoration:underline}
     :focus-visible{outline:2px solid #f6dcb2;outline-offset:3px}
     .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-    @media(max-height:540px) and (orientation:landscape){main{width:min(240px,calc((100svh - 36px)*.5625));margin:2px}h1{position:absolute;left:5vw;top:24px}.footer{position:absolute;right:3vw;bottom:15px}.credit{left:auto;min-width:240px}.action,.replay,.started .action{min-height:35px}}
   </style>
 </head>
 <body>
   <main>
-    <h1>一份圣诞礼物</h1>
+    <h1 class="sr">一份圣诞礼物</h1>
     <section class="card" aria-label="圣诞音乐贺卡">
+      <canvas id="spill" aria-hidden="true"></canvas>
       <video id="film" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="none" poster="./poster.jpg?v=8" aria-label="点击接收后，音乐和星光动画同时开始。">
       </video>
       <div class="controls">
@@ -72,17 +69,6 @@
         <button type="button" id="replay" class="replay" aria-controls="film" hidden>重播</button>
       </div>
     </section>
-    <footer class="footer">
-      <a id="quality" href="?quality=1080">切换至 1080p</a>
-      <a id="direct" href="https://github.com/Haotian-Zhang999/violet-noel/releases/download/golden-star-4k/master.mp4">下载 4K 原片</a>
-      <details>
-        <summary>配乐</summary>
-        <div class="credit">
-          <p>《Mistletoe》 · Justin Bieber</p>
-          <p>选段保留至副歌最后一句的回声收束。<a href="https://www.youtube.com/watch?v=LUjn3RpkcKY">观看官方音乐视频</a></p>
-        </div>
-      </details>
-    </footer>
     <p id="status" role="status" class="sr"></p>
   </main>
   <script>
@@ -96,9 +82,43 @@
     for(const url of mobile?['./aurora.mp4?v=8']:[giftSource,local4k]){
       const source=document.createElement('source');source.type='video/mp4';source.src=url;film.append(source);
     }
-    if(mobile){
-      const q=document.getElementById('quality');q.href='?quality=4k';q.textContent='切换至 4K';
+    // Extend just the light at the picture edges over the empty sky and ice.
+    // The sharp central picture uses the original video decoder at full resolution.
+    const spill=document.getElementById('spill'),edge=spill.getContext('2d'),poster=new Image();
+    function paintSurround(){
+      const w=card.clientWidth,h=card.clientHeight;
+      if(!w||!h||!edge)return;
+      const ratio=Math.min(1,900/Math.max(w,h)),cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
+      if(spill.width!==cw||spill.height!==ch){spill.width=cw;spill.height=ch;}
+      edge.clearRect(0,0,cw,ch);
+      const live=film.readyState>=2&&film.videoWidth>0;
+      const source=live?film:poster,sw=live?film.videoWidth:poster.naturalWidth,sh=live?film.videoHeight:poster.naturalHeight;
+      if(!sw||!sh)return;
+      const x=Math.max(0,(cw-ch*9/16)/2),y=Math.max(0,(ch-cw*16/9)/2);
+      const t=live?film.currentTime:1.55,reveal=y>x?(t-1.7)/1.3:t/3;
+      card.style.setProperty('--sky-light',.045+.955*Math.max(0,Math.min(1,reveal)));
+      if(Math.max(x,y)<.5)return;
+      const vertical=y>x,gap=vertical?y:x,span=vertical?ch:cw;
+      const band=Math.min(gap,(span-2*gap)*(vertical?.018:.012)),fraction=band/(span-2*gap);
+      edge.save();
+      if(vertical){
+        edge.scale(1,-1);
+        edge.drawImage(source,0,0,sw,sh*fraction,0,-gap,cw,band);
+        edge.drawImage(source,0,sh*(1-fraction),sw,sh*fraction,0,-(ch-gap+band),cw,band);
+      }else{
+        edge.scale(-1,1);
+        edge.drawImage(source,0,0,sw*fraction,sh,-gap,0,band,ch);
+        edge.drawImage(source,sw*(1-fraction),0,sw*fraction,sh,-(cw-gap+band),0,band,ch);
+      }
+      edge.restore();
+      const fade=edge.createLinearGradient(0,0,vertical?0:cw,vertical?ch:0);
+      const seam=gap/span,outer=(gap-band)/span;
+      for(const [pos,a] of [[outer,0],[seam,1],[1-seam,1],[1-outer,0]])fade.addColorStop(pos,'rgba(0,0,0,'+a+')');
+      edge.globalCompositeOperation='destination-in';edge.fillStyle=fade;edge.fillRect(0,0,cw,ch);edge.globalCompositeOperation='source-over';
     }
+    poster.onload=paintSurround;poster.src=film.poster;
+    for(const event of ['loadeddata','timeupdate','seeked'])film.addEventListener(event,paintSurround);
+    window.addEventListener('resize',paintSurround);
     let started=false,touched=false,requested=false,attempt=0,firstFrameTimer=0;
     function update(){
       const active=started&&!film.paused&&!film.ended;
@@ -148,7 +168,7 @@
     film.addEventListener('playing',()=>{confirmPlayback();update();});
     film.addEventListener('timeupdate',confirmPlayback);
     film.addEventListener('pause',update);film.addEventListener('ended',update);film.addEventListener('volumechange',update);
-    film.addEventListener('error',()=>{status.textContent='视频载入失败，可使用下方链接切换清晰度或打开原片。';update();});
+    film.addEventListener('error',()=>{status.textContent='视频载入失败，请重新打开贺卡。';update();});
     if(wechat){
       document.addEventListener('WeixinJSBridgeReady',automaticStart,{once:true});
       document.addEventListener('visibilitychange',()=>{if(!started)automaticStart();});
